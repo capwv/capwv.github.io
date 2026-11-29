@@ -102,6 +102,7 @@
         var num = ('0' + (i + 1)).slice(-2);
         var card = document.createElement('article');
         card.className = 'project-card reveal';
+        if (p.featured) card.classList.add('is-featured');
 
         if (p.image) {
           var imgLink = document.createElement('a');
@@ -193,7 +194,7 @@
       }
     })
     .catch(function () {
-      list.innerHTML = '<p class="noscript-note">Projects: SAMS Compass (capwv.github.io/SAMS-Compass) and SAMS-MIS (capwv.github.io/SAMS-MIS).</p>';
+      list.innerHTML = '<p class="noscript-note">Projects: SAMS Hub (capwv.github.io/SAMS-Hub) plus Power BI and Excel dashboards.</p>';
     });
 
   /* ---------- certificates rendered from data/certificates.json ---------- */
