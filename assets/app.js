@@ -59,6 +59,11 @@
       });
     }, { threshold: 0.35 });
     sections.forEach(function (s) { navIO.observe(s); });
+    window.addEventListener('scroll', function () {
+      if (window.scrollY < window.innerHeight * 0.55) {
+        navAnchors.forEach(function (a) { a.classList.remove('active'); });
+      }
+    }, { passive: true });
   }
 
   var counters = document.querySelectorAll('.stat-num[data-count]');
