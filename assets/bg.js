@@ -10,7 +10,7 @@
   var dpr = Math.min(window.devicePixelRatio || 1, 2);
   var W = 0, H = 0, particles = [];
   var mouse = { x: -9999, y: -9999 };
-  var TEAL = '45,212,191', VIOLET = '139,92,246';
+  var TEAL = '244,166,42', VIOLET = '166,120,185';
 
   function spawn() {
     return {
