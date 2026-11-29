@@ -1,5 +1,3 @@
-/* Interactive particle field: drifting dots that link up, glow near the
-   cursor and gently scatter away from it. Skipped under reduced motion. */
 (function () {
   'use strict';
 

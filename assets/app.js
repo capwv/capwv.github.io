@@ -3,7 +3,6 @@
 
   var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- mobile nav ---------- */
   var toggle = document.getElementById('navToggle');
   var links = document.getElementById('navLinks');
   toggle.addEventListener('click', function () {
@@ -18,7 +17,6 @@
     }
   });
 
-  /* ---------- nav scroll state + back to top ---------- */
   var nav = document.getElementById('nav');
   var toTop = document.getElementById('toTop');
   function onScroll() {
@@ -31,7 +29,6 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
 
-  /* ---------- scroll reveal ---------- */
   var revealEls = document.querySelectorAll('.reveal');
   if (reduceMotion) {
     revealEls.forEach(function (el) { el.classList.add('in'); });
@@ -49,7 +46,6 @@
     revealEls.forEach(function (el) { el.classList.add('in'); });
   }
 
-  /* ---------- active nav link ---------- */
   var sections = document.querySelectorAll('main section[id]');
   var navAnchors = links.querySelectorAll('a');
   if ('IntersectionObserver' in window) {
@@ -65,7 +61,6 @@
     sections.forEach(function (s) { navIO.observe(s); });
   }
 
-  /* ---------- animated counters ---------- */
   var counters = document.querySelectorAll('.stat-num[data-count]');
   if (reduceMotion) {
     counters.forEach(function (c) { c.textContent = c.getAttribute('data-count'); });
@@ -92,8 +87,6 @@
     counters.forEach(function (c) { c.textContent = c.getAttribute('data-count'); });
   }
 
-  /* ---------- projects rendered from data/projects.json ----------
-     To add a project: add one object to data/projects.json. Nothing else to touch. */
   var list = document.getElementById('projectsList');
   fetch('data/projects.json')
     .then(function (r) { return r.json(); })
@@ -175,7 +168,6 @@
         list.appendChild(card);
       });
 
-      // reveal + observe the freshly added cards
       var newCards = list.querySelectorAll('.reveal');
       if (reduceMotion) {
         newCards.forEach(function (el) { el.classList.add('in'); });
@@ -197,7 +189,6 @@
       list.innerHTML = '<p class="noscript-note">Projects: SAMS Hub (capwv.github.io/SAMS-Hub) plus Power BI and Excel dashboards.</p>';
     });
 
-  /* ---------- certificates rendered from data/certificates.json ---------- */
   var certsList = document.getElementById('certsList');
   if (certsList) {
     fetch('data/certificates.json')
