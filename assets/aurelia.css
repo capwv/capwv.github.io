@@ -54,6 +54,7 @@ section[id]{scroll-margin-top:74px}
  .nav-toggle{display:flex}
  .nav-right .btn{display:none}
 }
+@media(max-width:620px){.skills-grid{grid-template-columns:1fr}}
 @media(max-width:760px){.certs-grid{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}
 
 
