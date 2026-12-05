@@ -2,12 +2,9 @@
   {
     "title": "SAMS Hub: Student Platforms & Tools",
     "badge": "Flagship",
-    "description": "An Arabic-first hub that puts every platform and tool a Sadat Academy student needs in one place: Year 2 MIS summaries and question banks, a specialization guide for picking a track, step-by-step \u201cfrom zero\u201d courses (SQL, Python, Excel, Power BI, statistics, Git, Tableau, machine learning, HTML/CSS, JavaScript, digital marketing, English, AI tools, cybersecurity) and SIRA, a CV builder formatted for ATS screening. One responsive, installable app-style site with a dark theme and full Arabic (RTL) support, built from scratch with HTML, CSS and JavaScript.",
+    "description": "An Arabic-first hub that puts every platform and tool a Sadat Academy student needs in one place: Year 2 MIS summaries and question banks, a specialization guide for picking a track, step-by-step \u201cfrom zero\u201d courses (SQL, Python, Excel, Power BI, statistics, Git, Tableau, machine learning, HTML/CSS, JavaScript, digital marketing, English, AI tools, cybersecurity) and SIRA, a CV builder formatted for ATS screening. One responsive, installable app-style site with a dark theme and full Arabic (RTL) support.",
     "stat": "Live platform for my campus",
     "tags": [
-      "HTML",
-      "CSS",
-      "JavaScript",
       "GitHub Pages",
       "Arabic RTL"
     ],
