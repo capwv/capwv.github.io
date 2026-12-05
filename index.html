@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ahmed Wael | Data Analytics & MIS</title>
-<meta name="theme-color" content="#1A1A1F">
+<meta name="theme-color" content="#100E0C">
 <meta name="description" content="Ahmed Wael - MIS student and data analytics builder based in Assiut, Egypt. Creator of SAMS Hub, an Arabic-first platform for Sadat Academy students, plus Power BI and Excel dashboards.">
 <link rel="canonical" href="https://capwv.github.io/">
 <meta property="og:type" content="website">
@@ -13,32 +13,21 @@
 <meta property="og:url" content="https://capwv.github.io/">
 <meta property="og:title" content="Ahmed Wael | Data Analytics & MIS">
 <meta property="og:description" content="MIS student and data analytics builder. Creator of SAMS Hub, an Arabic-first platform for Sadat Academy students, plus Power BI and Excel dashboards.">
-<meta property="og:image" content="https://capwv.github.io/assets/img/og-preview.png?v=2">
+<meta property="og:image" content="https://capwv.github.io/assets/img/og-preview.png?v=3">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Ahmed Wael | Data Analytics & MIS">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Ahmed Wael | Data Analytics & MIS">
 <meta name="twitter:description" content="MIS student and data analytics builder. Creator of SAMS Hub, an Arabic-first platform for Sadat Academy students, plus Power BI and Excel dashboards.">
-<meta name="twitter:image" content="https://capwv.github.io/assets/img/og-preview.png?v=2">
+<meta name="twitter:image" content="https://capwv.github.io/assets/img/og-preview.png?v=3">
+<link rel="stylesheet" href="assets/aurelia.css">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css">
-<link rel="stylesheet" href="assets/theme.css">
-<link rel="stylesheet" href="assets/hero.css">
 </head>
 <body>
-
-<div class="bg-orbs" aria-hidden="true">
-  <div class="orb orb-a"></div>
-  <div class="orb orb-b"></div>
-  <div class="orb orb-c"></div>
-  <div class="grid-overlay"></div>
-</div>
-
-<canvas id="bgCanvas" aria-hidden="true" style="position:fixed;inset:0;z-index:-1;pointer-events:none"></canvas>
 
 <header class="nav" id="nav">
   <div class="nav-inner">
@@ -53,63 +42,32 @@
       <a href="#contact">Contact</a>
     </nav>
     <div class="nav-right">
-      <a class="btn btn-sm btn-primary" href="mailto:ahmedwaelothman612@gmail.com">Email me</a>
-      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
+      <a class="btn btn-sm btn-cta" href="mailto:ahmedwaelothman612@gmail.com">Email me</a>
+      <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
 <main id="top">
 
-  <section class="hero">
-    <div class="hero-glow" aria-hidden="true"></div>
-    <div class="hero-inner reveal">
-      <p class="hero-eyebrow"><span class="dot"></span> Ahmed Wael &middot; Data Analytics &amp; MIS <span class="eyebrow-line"></span></p>
-      <h1 class="hero-title">I turn data<br>into <span class="hl">real results<svg class="hl-swash" viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 13C70 4 190 3 297 9" fill="none" stroke="#F4A62A" stroke-width="5" stroke-linecap="round"/></svg></span></h1>
-      <p class="hero-sub">Second-year Management Information Systems student at Sadat Academy, building analytics-driven tools and platforms for my campus.</p>
-      <div class="hero-cta">
-        <a class="btn btn-primary" href="#projects">View my work</a>
-        <a class="btn btn-ghost" href="#contact"><span class="play" aria-hidden="true">&#9654;</span> Get in touch</a>
+  <section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="hero-left">
+      <p class="eyebrow">Data analytics · MIS · Assiut</p>
+      <h1 class="display">Messy data,<br><em>clear decisions.</em></h1>
+      <p class="lede">I'm Ahmed Wael. I study Management Information Systems, I build dashboards that survive contact with real managers, and I run the Arabic-first platform my campus opens every day.</p>
+      <div class="hero-actions">
+        <a class="btn btn-amber" href="#projects">See projects <span class="arw">&rarr;</span></a>
+        <a class="btn btn-line" href="#contact">Get in touch</a>
       </div>
-      <div class="trust-row">
-        <div class="trust-avatars" aria-hidden="true"><span>CIB</span><span>NTI</span><span>SAMS</span><span>GDG</span></div>
-        <p>Trained and worked with <b>CIB</b>, <b>NTI / ITIDA</b>, <b>Infinity Team SAMS</b> and <b>GDG On Campus</b>.</p>
-      </div>
+      <ul class="hero-facts"><li><b>3</b> projects shipped</li><li><b>4</b> orgs trained with</li><li><b>2029</b> graduating</li></ul>
     </div>
-    <div class="hero-stage reveal">
-      <div class="stage-halo"></div>
-      <div class="stage-floor"></div>
-      <svg class="stage-ribbon" viewBox="0 0 600 420" fill="none" preserveAspectRatio="none" aria-hidden="true">
-        <defs>
-          <linearGradient id="ribbonGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stop-color="#F4A62A" stop-opacity="0"/>
-            <stop offset=".4" stop-color="#F4A62A" stop-opacity=".9"/>
-            <stop offset=".75" stop-color="#FBD08A" stop-opacity=".95"/>
-            <stop offset="1" stop-color="#A678B9" stop-opacity="0"/>
-          </linearGradient>
-        </defs>
-        <g stroke-linecap="round" fill="none">
-          <path d="M4 78C58 74 100 92 142 126" stroke="url(#ribbonGrad)" stroke-width="7"/>
-          <path d="M4 78C58 74 100 92 142 126" stroke="url(#ribbonGrad)" stroke-width="18" opacity=".16"/>
-          <path d="M458 300C508 318 552 350 596 390" stroke="url(#ribbonGrad)" stroke-width="7"/>
-          <path d="M458 300C508 318 552 350 596 390" stroke="url(#ribbonGrad)" stroke-width="18" opacity=".16"/>
-        </g>
-      </svg>
-      <div class="laptop">
-        <div class="laptop-screen"><img src="assets/img/hero-dashboard.jpg" alt="Analytics dashboard preview"></div>
-        <div class="laptop-base"></div>
-      </div>
-      <span class="stage-spark s1" aria-hidden="true">&#10022;</span><span class="stage-spark s2" aria-hidden="true">&#10022;</span><span class="stage-spark s3" aria-hidden="true">&#10022;</span>
-      <div class="stage-chips">
-        <div class="stage-chip"><i aria-hidden="true">&#9889;</i><div><b>Live campus platform</b><em>SAMS Hub</em></div></div>
-        <div class="stage-chip"><i aria-hidden="true">&#9638;</i><div><b>Power BI dashboards</b><em>20.7K rows modeled</em></div></div>
-        <div class="stage-chip"><i aria-hidden="true">&#8767;</i><div><b>SQL &middot; Excel &middot; Python</b><em>Analytics end to end</em></div></div>
-      </div>
+    <div class="hero-card">
+      <div class="portrait"><img src="assets/img/ahmed-real-half.webp" alt="Ahmed Wael" width="297" height="600"></div>
+      <div class="card-foot"><b>Ahmed Wael</b><span>SAMS Hub · Power BI · Excel</span></div>
     </div>
-    <a class="scroll-hint" href="#about" aria-label="Scroll to about section"><span class="mouse"><span class="wheel"></span></span></a>
-  </section>
+  </div>
+</section>
 
   <section class="section" id="about">
     <div class="section-head reveal">
@@ -124,8 +82,8 @@
         <p>Beyond code, I lead public relations for <strong>Infinity Team SAMS</strong>, train with <strong>NTI/ITIDA</strong>, and completed a <strong>Generative AI summer internship at CIB</strong>. I'm a member of <strong>GDG On Campus</strong>.</p>
       </div>
       <div class="stats reveal">
-        <div class="stat-card"><span class="stat-num" data-count="3">0</span><p>projects shipped: a campus platform and two dashboards</p></div>
-        <div class="stat-card"><span class="stat-num" data-count="4">0</span><p>organizations I've trained or worked with</p></div>
+        <div class="stat-card"><span class="stat-num" data-count="3">3</span><p>projects shipped: a campus platform and two dashboards</p></div>
+        <div class="stat-card"><span class="stat-num" data-count="4">4</span><p>organizations I've trained or worked with</p></div>
         <div class="stat-card"><span class="stat-num">SAMS</span><p>the academy my platform serves</p></div>
         <div class="stat-card"><span class="stat-num">2029</span><p>expected graduation, Sadat Academy</p></div>
       </div>
@@ -281,6 +239,5 @@
 </button>
 
 <script src="assets/app.js" defer></script>
-<script src="assets/bg.js" defer></script>
 </body>
 </html>
