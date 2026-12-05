@@ -61,7 +61,7 @@ section[id]{scroll-margin-top:74px}
 :root{
 --bg:#100E0C;--ink:#F3EADB;--muted:#A2947F;--line:rgba(243,234,219,.13);--accent:#D9A14B;
 --maxw:1160px;--nav-bg:rgba(16,14,12,.72);
---font-display:'Fraunces',Georgia,serif;
+--font-display:Georgia,'Times New Roman',serif;
 --font-body:'Inter',system-ui,sans-serif;
 --font-label:'Space Grotesk',system-ui,sans-serif;
 --btn-radius:100px;--chip-radius:100px;
