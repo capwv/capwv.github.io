@@ -90,13 +90,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 }
 .terrain{
   position:absolute;left:0;right:0;bottom:0;width:100%;height:50%;
-  z-index:-3;opacity:.7;
+  z-index:-4;opacity:.7;
   -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 72%,transparent 100%);
   mask-image:linear-gradient(180deg,transparent 0,#000 45%,#000 72%,transparent 100%);
   pointer-events:none;
 }
 .hero::before{
-  content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;
+  content:"";position:absolute;inset:0;z-index:-3;pointer-events:none;
   background:linear-gradient(90deg,rgba(11,10,8,.95) 0%,rgba(11,10,8,.78) 34%,rgba(11,10,8,.15) 62%,rgba(11,10,8,0) 78%);
 }
 .hero-glow{
@@ -454,4 +454,78 @@ section[id]{scroll-margin-top:74px}
   .fact-tile{padding:.55rem .4rem}
   .fact-tile b{font-size:1rem}
   .fact-tile span{font-size:.47rem}
+}
+
+/* ============================================================
+   Depth pass: cursor light, sculpture, scroll-driven sections,
+   magnetic buttons, card thickness and inner parallax
+   ============================================================ */
+
+.shapes{
+  position:absolute;inset:0;width:100%;height:100%;
+  z-index:-2;pointer-events:none;opacity:.9;
+}
+
+.cursor-light{
+  position:fixed;inset:0;z-index:5;pointer-events:none;
+  background:radial-gradient(520px circle at var(--cx,50%) var(--cy,50%),
+    rgba(217,161,75,.10),rgba(127,179,166,.035) 45%,transparent 70%);
+  mix-blend-mode:screen;opacity:0;transition:opacity .6s ease;
+}
+body.has-cursor .cursor-light{opacity:1}
+
+/* sections travel in depth: forward as they arrive, back as they leave */
+main section{
+  transform:perspective(1500px) translate3d(0,var(--tz,0px),0)
+            rotateX(var(--srx,0deg)) scale(var(--ssc,1));
+  transform-origin:50% 0%;
+  will-change:transform;
+  backface-visibility:hidden;
+}
+
+.btn.magnetic{
+  transform:translate3d(var(--mgx,0px),var(--mgy,0px),0);
+  transition:transform .18s ease-out,background .18s,color .18s,border-color .18s,box-shadow .18s;
+}
+.btn.magnetic:hover{transform:translate3d(var(--mgx,0px),calc(var(--mgy,0px) - 2px),0)}
+
+/* project cards: a lit edge and a slab of thickness */
+.project-card{
+  box-shadow:0 34px 70px -50px #000,
+             0 10px 0 -6px rgba(255,255,255,.045),
+             0 20px 0 -12px rgba(0,0,0,.55);
+}
+.project-card::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;padding:1px;
+  background:linear-gradient(140deg,rgba(255,242,216,.55),rgba(217,161,75,.22) 28%,rgba(255,255,255,0) 56%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;
+  pointer-events:none;opacity:.45;transition:opacity .35s;
+}
+.project-card:hover::before,.project-card.tilting::before{opacity:1}
+.project-card .project-body{transition:transform .25s ease-out}
+.project-card[data-tilt] .project-img img{
+  transform:translate3d(var(--ipx,0px),var(--ipy,0px),0) scale(1.08);
+  transition:transform .25s ease-out;
+}
+.project-card[data-tilt] .project-body{
+  transform:translate3d(calc(var(--tbx,0px) * .4),0,40px);
+}
+.cert-card[data-tilt] .cert-img img{
+  transform:translate3d(calc(var(--ipx,0px) * .5),calc(var(--ipy,0px) * .5),0) scale(1.06);
+  transition:transform .25s ease-out;
+}
+
+/* the portrait card sits on its own plane */
+.hero-card{
+  box-shadow:0 50px 90px -54px #000,0 2px 0 rgba(255,255,255,.06) inset,
+             0 26px 0 -18px rgba(217,161,75,.12);
+}
+
+@media (max-width:1023px){
+  .shapes{opacity:.6}
+}
+@media (prefers-reduced-motion:reduce){
+  main section{transform:none}
+  .cursor-light{display:none}
 }
