@@ -34,6 +34,7 @@
     if (toTop) toTop.classList.toggle('show', window.scrollY > 600);
   }
   window.addEventListener('scroll', onScrollNav, { passive: true });
+  if (lite) window.addEventListener('scroll', function () { startLoop(); }, { passive: true });
   onScrollNav();
   if (toTop) {
     toTop.addEventListener('click', function () {
@@ -107,8 +108,8 @@
     }, { passive: true });
   }
 
-  /* ---------- cursor light ---------- */
-  if (scene) {
+  /* ---------- cursor light (pointer devices only) ---------- */
+  if (scene && !lite) {
     var light = document.createElement('div');
     light.className = 'cursor-light';
     light.setAttribute('aria-hidden', 'true');
@@ -193,7 +194,7 @@
       var near = 1 - a;                       /* 1 when the section is centred */
       var tz = Math.round(-120 + 120 * near);
       var sc = (0.93 + 0.07 * near).toFixed(4);
-      var rx = (-p * (lite ? 3 : 5)).toFixed(2);
+      var rx = (-p * (lite ? 2 : 5)).toFixed(2);
       m.el.style.setProperty('--tz', tz + 'px');
       m.el.style.setProperty('--ssc', sc);
       m.el.style.setProperty('--srx', rx + 'deg');
@@ -213,7 +214,7 @@
   }
 
   var W = 0, H = 0, dpr = 1;
-  var COLS = lite ? 30 : 44, ROWS = lite ? 12 : 18;
+  var COLS = lite ? 22 : 44, ROWS = lite ? 9 : 18;
   var HORIZON = 0.13, K = 3.6, BAR_SCALE = 0.30, SPREAD = 1.18;
   var tctx = terrain && terrain.getContext ? terrain.getContext('2d') : null;
   var sctx = shapes ? shapes.getContext('2d') : null;
@@ -224,7 +225,7 @@
   function sizeCanvas(c, ctx) {
     var r = c.getBoundingClientRect();
     var w = Math.max(r.width, 1), h = Math.max(r.height, 1);
-    var d = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.5);
+    var d = Math.min(window.devicePixelRatio || 1, lite ? 1 : 1.5);
     c.width = Math.round(w * d);
     c.height = Math.round(h * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
@@ -331,7 +332,7 @@
   var OCTA_F = [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]];
   var CUBE_F = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
   var dots = [];
-  for (var di = 0; di < (lite ? 26 : 54); di++) {
+  for (var di = 0; di < (lite ? 12 : 54); di++) {
     dots.push({
       x: (Math.random() - 0.5) * 5.4,
       y: (Math.random() - 0.5) * 2.6,
@@ -468,6 +469,13 @@
   }
   var lastDepthY = -1, lastPaint = 0, lightTick = 0;
 
+  function startLoop() {
+    if (scene && !raf) raf = requestAnimationFrame(frame);
+  }
+  function stopLoop() {
+    if (raf) { cancelAnimationFrame(raf); raf = null; }
+  }
+
   function frame(ts) {
     if (!t0) t0 = ts;
     var t = (ts - t0) / 1000;
@@ -477,7 +485,7 @@
     if (scene) {
       var sy = window.scrollY;
       scrollPhase = sy / 1400;
-      if (heroVisible && ts - lastPaint > (lite ? 40 : 30)) {
+      if (heroVisible && ts - lastPaint > (lite ? 55 : 30)) {
         lastPaint = ts;
         drawTerrain(t + scrollPhase * 2.2);
         drawShapes(t);
@@ -495,6 +503,7 @@
         hero.style.setProperty('--my', pointer.y.toFixed(3));
       }
       lastScroll = sy;
+      if (lite && !heroVisible) { raf = null; return; }
     }
     raf = requestAnimationFrame(frame);
   }
