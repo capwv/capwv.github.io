@@ -426,10 +426,10 @@ section[id]{scroll-margin-top:74px}
 @media(max-width:760px){
   .certs-grid{grid-template-columns:1fr}
   .stats{grid-template-columns:1fr 1fr}
-  .terrain{height:44%;opacity:.5}
+  .terrain{height:50%;opacity:.62}
 }
 @media(max-width:620px){
-  .skills-grid{grid-template-columns:1fr;perspective:none}
+  .skills-grid{grid-template-columns:1fr;perspective:1100px}
   .skills-grid .skill-card:nth-child(1),.skills-grid .skill-card:nth-child(3){--rest:0deg}
   .display{font-size:clamp(2.1rem,9.6vw,2.9rem)}
   .hero{padding-top:clamp(80px,20vw,104px);padding-bottom:34px}
@@ -523,9 +523,16 @@ main section{
 }
 
 @media (max-width:1023px){
-  .shapes{opacity:.6}
+  .shapes{opacity:.78}
 }
 @media (prefers-reduced-motion:reduce){
   main section{transform:none}
   .cursor-light{display:none}
 }
+
+/* contain the depth transform's projected width on narrow screens */
+main{overflow-x:clip}
+
+/* phones: the sculpture rides over the portrait card instead of hiding behind it */
+.lite-scene .shapes{z-index:2;opacity:.55}
+.lite-scene .hero-card{z-index:1}
