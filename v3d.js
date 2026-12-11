@@ -192,9 +192,14 @@
       if (p < -1.6) p = -1.6;
       var a = Math.min(Math.abs(p), 1);
       var near = 1 - a;                       /* 1 when the section is centred */
+      if (lite) {
+        m.el.style.setProperty('--stz', Math.round((1 - near) * -28) + 'px');
+        m.el.style.setProperty('--sfade', (0.45 + 0.55 * near).toFixed(3));
+        continue;
+      }
       var tz = Math.round(-120 + 120 * near);
       var sc = (0.93 + 0.07 * near).toFixed(4);
-      var rx = (-p * (lite ? 2 : 5)).toFixed(2);
+      var rx = (-p * 5).toFixed(2);
       m.el.style.setProperty('--tz', tz + 'px');
       m.el.style.setProperty('--ssc', sc);
       m.el.style.setProperty('--srx', rx + 'deg');
