@@ -536,3 +536,10 @@ main{overflow-x:clip}
 /* phones: the sculpture rides over the portrait card instead of hiding behind it */
 .lite-scene .shapes{z-index:2;opacity:.55}
 .lite-scene .hero-card{z-index:1}
+
+/* phones: sections travel on a compositor-only slide instead of a perspective
+   transform, which was costing about a quarter of the frame budget */
+.lite-scene main section{
+  transform:translate3d(0,var(--stz,0px),0);
+  will-change:transform;
+}
