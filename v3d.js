@@ -4,8 +4,10 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var touch = (navigator.maxTouchPoints || 0) > 0;
   var smallScreen = window.innerWidth < 760;
-  /* full motion scene only on a pointer device with room to draw */
-  var scene = !reduce && !touch && !smallScreen;
+  /* the full scene runs everywhere; phones get lighter drawing budgets */
+  var lite = touch || smallScreen;
+  var scene = !reduce;
+  if (lite && !reduce) document.documentElement.classList.add('lite-scene');
 
   /* ---------- nav ---------- */
   var nav = document.getElementById('nav');
@@ -128,10 +130,13 @@
         el.style.setProperty('--mgx', (mx * 7).toFixed(1) + 'px');
         el.style.setProperty('--mgy', (my * 5).toFixed(1) + 'px');
       });
-      el.addEventListener('pointerleave', function () {
+      var relax = function () {
         el.style.setProperty('--mgx', '0px');
         el.style.setProperty('--mgy', '0px');
-      });
+      };
+      el.addEventListener('pointerleave', relax);
+      el.addEventListener('pointerup', relax);
+      el.addEventListener('pointercancel', relax);
     });
   }
 
@@ -152,14 +157,17 @@
         el.style.setProperty('--tbx', (px * 10).toFixed(1) + 'px');
         el.classList.add('tilting');
       });
-      el.addEventListener('pointerleave', function () {
+      var settle = function () {
         el.style.setProperty('--ry', '0deg');
         el.style.setProperty('--rx', '0deg');
         el.style.setProperty('--ipx', '0px');
         el.style.setProperty('--ipy', '0px');
         el.style.setProperty('--tbx', '0px');
         el.classList.remove('tilting');
-      });
+      };
+      el.addEventListener('pointerleave', settle);
+      el.addEventListener('pointerup', settle);
+      el.addEventListener('pointercancel', settle);
     });
   }
 
@@ -185,7 +193,7 @@
       var near = 1 - a;                       /* 1 when the section is centred */
       var tz = Math.round(-120 + 120 * near);
       var sc = (0.93 + 0.07 * near).toFixed(4);
-      var rx = (-p * 5).toFixed(2);
+      var rx = (-p * (lite ? 3 : 5)).toFixed(2);
       m.el.style.setProperty('--tz', tz + 'px');
       m.el.style.setProperty('--ssc', sc);
       m.el.style.setProperty('--srx', rx + 'deg');
@@ -205,7 +213,7 @@
   }
 
   var W = 0, H = 0, dpr = 1;
-  var COLS = 44, ROWS = 18;
+  var COLS = lite ? 30 : 44, ROWS = lite ? 12 : 18;
   var HORIZON = 0.13, K = 3.6, BAR_SCALE = 0.30, SPREAD = 1.18;
   var tctx = terrain && terrain.getContext ? terrain.getContext('2d') : null;
   var sctx = shapes ? shapes.getContext('2d') : null;
@@ -216,16 +224,26 @@
   function sizeCanvas(c, ctx) {
     var r = c.getBoundingClientRect();
     var w = Math.max(r.width, 1), h = Math.max(r.height, 1);
-    var d = Math.min(window.devicePixelRatio || 1, 1.5);
+    var d = Math.min(window.devicePixelRatio || 1, lite ? 1.25 : 1.5);
     c.width = Math.round(w * d);
     c.height = Math.round(h * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
     return { w: w, h: h };
   }
 
+  var cardCy = 0;
+  function measureCard() {
+    cardCy = 0;
+    if (!shapes) return;
+    var card = document.querySelector('.hero-card');
+    if (!card) return;
+    var cr = card.getBoundingClientRect(), hr = shapes.getBoundingClientRect();
+    cardCy = cr.top - hr.top + cr.height / 2;
+  }
   function resizeCanvases() {
     if (tctx && terrain) { var a = sizeCanvas(terrain, tctx); tW = a.w; tH = a.h; }
     if (sctx && shapes) { var b = sizeCanvas(shapes, sctx); sW = b.w; sH = b.h; }
+    measureCard();
   }
 
   function heightAt(X, Z, t) {
@@ -313,7 +331,7 @@
   var OCTA_F = [[0, 2, 4], [2, 1, 4], [1, 3, 4], [3, 0, 4], [2, 0, 5], [1, 2, 5], [3, 1, 5], [0, 3, 5]];
   var CUBE_F = [[0, 1, 3, 2], [4, 6, 7, 5], [0, 4, 5, 1], [2, 3, 7, 6], [0, 2, 6, 4], [1, 5, 7, 3]];
   var dots = [];
-  for (var di = 0; di < 54; di++) {
+  for (var di = 0; di < (lite ? 26 : 54); di++) {
     dots.push({
       x: (Math.random() - 0.5) * 5.4,
       y: (Math.random() - 0.5) * 2.6,
@@ -342,8 +360,9 @@
     if (!sctx) return;
     var ctx = sctx, Wc = sW, Hc = sH;
     ctx.clearRect(0, 0, Wc, Hc);
-    var focal = Math.max(Wc, Hc) * 0.62;
-    var cx = Wc * 0.63, cy = Hc * 0.44;
+    var focal = (lite ? Math.min(Wc, Hc) : Math.max(Wc, Hc)) * 0.62;
+    var cx = Wc * (lite ? 0.50 : 0.63);
+    var cy = lite ? (cardCy || Hc * 0.66) : Hc * 0.44;
     var yaw = t * 0.16 + scrollPhase * 1.5 + pointer.x * 0.35;
     var pitch = 0.42 + pointer.y * 0.18;
 
@@ -393,9 +412,15 @@
 
     /* solids hug the portrait card's corners, never the text column */
     var pulse = 1 + Math.sin(t * 0.5) * 0.05;
-    solid(OCTA_V, OCTA_E, OCTA_F, 0.34 * pulse, -0.20, -0.42, 2.55, 1.0, 'rgba(217,161,75,');
-    solid(CUBE_V, CUBE_E, CUBE_F, 0.24 * pulse, 0.98, -1.02, 2.7, -1.5, 'rgba(127,179,166,');
-    solid(CUBE_V, CUBE_E, CUBE_F, 0.16, 1.02, -0.55, 3.0, 1.8, 'rgba(217,161,75,');
+    if (lite) {
+      solid(OCTA_V, OCTA_E, OCTA_F, 0.40 * pulse, -1.45, 0.10, 2.5, 1.0, 'rgba(217,161,75,');
+      solid(CUBE_V, CUBE_E, CUBE_F, 0.26 * pulse, 1.00, -0.78, 2.7, -1.5, 'rgba(127,179,166,');
+      solid(CUBE_V, CUBE_E, CUBE_F, 0.18, -1.12, 1.00, 3.0, 1.8, 'rgba(217,161,75,');
+    } else {
+      solid(OCTA_V, OCTA_E, OCTA_F, 0.34 * pulse, -0.20, -0.42, 2.55, 1.0, 'rgba(217,161,75,');
+      solid(CUBE_V, CUBE_E, CUBE_F, 0.24 * pulse, 0.98, -1.02, 2.7, -1.5, 'rgba(127,179,166,');
+      solid(CUBE_V, CUBE_E, CUBE_F, 0.16, 1.02, -0.55, 3.0, 1.8, 'rgba(217,161,75,');
+    }
 
     /* orbit rings around the portrait card */
     function ring(ringR, squash, tilt, spin, alpha, ox, oy, oz) {
@@ -413,8 +438,13 @@
       ctx.lineWidth = 1;
       ctx.stroke();
     }
-    ring(0.92, 0.30, 0.55, 0.55, 0.18, 0.40, 0.27, 2.6);
-    ring(0.72, 0.16, 0.85, -0.8, 0.13, 0.40, 0.27, 2.6);
+    if (lite) {
+      ring(2.05, 0.34, 0.55, 0.55, 0.20, 0, 0, 2.6);
+      ring(1.62, 0.18, 0.85, -0.8, 0.15, 0, 0, 2.6);
+    } else {
+      ring(0.92, 0.30, 0.55, 0.55, 0.18, 0.40, 0.27, 2.6);
+      ring(0.72, 0.16, 0.85, -0.8, 0.13, 0.40, 0.27, 2.6);
+    }
 
     /* drifting points */
     for (var di2 = 0; di2 < dots.length; di2++) {
@@ -436,7 +466,7 @@
       heroVisible = entries[0].isIntersecting;
     }, { threshold: 0 }).observe(hero);
   }
-  var lastDepthY = -1, lastPaint = 0;
+  var lastDepthY = -1, lastPaint = 0, lightTick = 0;
 
   function frame(ts) {
     if (!t0) t0 = ts;
@@ -447,7 +477,7 @@
     if (scene) {
       var sy = window.scrollY;
       scrollPhase = sy / 1400;
-      if (heroVisible && ts - lastPaint > 30) {
+      if (heroVisible && ts - lastPaint > (lite ? 40 : 30)) {
         lastPaint = ts;
         drawTerrain(t + scrollPhase * 2.2);
         drawShapes(t);
@@ -455,7 +485,8 @@
       if (sy !== lastDepthY) { updateDepth(); lastDepthY = sy; }
 
       var light = document.querySelector('.cursor-light');
-      if (light) {
+      lightTick++;
+      if (light && (!lite || lightTick % 5 === 0)) {
         light.style.setProperty('--cx', ((pointer.x * 0.5 + 0.5) * 100).toFixed(2) + '%');
         light.style.setProperty('--cy', ((pointer.y * 0.5 + 0.5) * 100).toFixed(2) + '%');
       }
